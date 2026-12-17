@@ -8,24 +8,21 @@
     </title>
     <description>
         <en><![CDATA[
-Declutter your HUD by hiding unneeded help texts.
+Declutter your HUD: hide the help texts you don't need, so the ones you want are easier to see.
 
-When the game and mods all add their own help texts to the HUD it quickly gets crowded. Do you really need to be reminded that F turns on the flashlight or that there is a keybinding to show Courseplay's debug channels?
+When the game and your mods all add their own help texts, the HUD gets crowded fast. Do you really need a reminder that F turns on the flashlight, or that there is a key to show Courseplay's debug channels?
+Press Right Shift + H to open a list of the help texts the game has shown you, and switch off the ones you don't want.
 
-This mod lets you hide the help texts you don't need so the ones you actually want are more visible.
+Features:
+- Switch each HUD help text on or off, one by one
+- The list fills itself as you play: each help text joins it the first time the game shows it
+- View the help texts shown right now, with their keys, or every help text found so far
+- Open the list with Right Shift + H, or set your own key in the game's controls settings
+- Console commands: hhtList lists the help texts, hhtToggle switches one on or off
+- Your choices are saved on your computer and apply in every savegame
+- Multiplayer support: each player hides their own help texts
 
-
-Supports multiplayer.
-
-Usage:
-- Enable the mod and play the game as usual
-- Press RightShift+H to open settings dialog (configurable)
-- Toggle help texts ON/OFF in the dialog
-- Changes are saved when closing the dialog
-
-Settings are saved to user settings and work across savegames.
-
-GitHub: https://github.com/rittermod/FS25_HideHelpTexts
+Source: https://github.com/rittermod/FS25_HideHelpTexts
 ]]>        </en>
         <de><![CDATA[
 Räume dein HUD auf, indem du nicht benötigte Hilfetexte ausblendest.
