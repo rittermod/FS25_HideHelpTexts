@@ -262,18 +262,6 @@ function RmHideHelpTexts:loadSettings()
     Log:info("Loaded %d help text(s) from settings", i)
 end
 
---- Called when map finishes loading
---- This is the entry point for the mod
-local function onLoadMapFinished()
-    Log:info("Map loading finished, initializing RmHideHelpTexts")
-
-    -- Hook into savegame save
-    FSBaseMission.saveSavegame = Utils.appendedFunction(
-        FSBaseMission.saveSavegame,
-        RmHideHelpTexts.saveToFile
-    )
-end
-
 --- Save help text settings to XML file
 function RmHideHelpTexts.saveToFile()
     local self = RmHideHelpTexts
@@ -393,11 +381,17 @@ InputDisplayManager.makeHelpElement = Utils.overwrittenFunction(
 
 
 
--- Hook into map loading completion
-BaseMission.loadMapFinished = Utils.appendedFunction(
-    BaseMission.loadMapFinished,
-    onLoadMapFinished
+-- Save on every game save. Appended to the mission-info save, which runs inside each save, so
+-- a mod that gives the mission its own saveSavegame cannot hide it. saveToFile is looked up at
+-- call time.
+FSCareerMissionInfo.saveToXMLFile = Utils.appendedFunction(
+    FSCareerMissionInfo.saveToXMLFile,
+    function()
+        Log:debug("SAVE: game save, writing settings")
+        RmHideHelpTexts.saveToFile()
+    end
 )
+Log:debug("SAVE: hook installed on FSCareerMissionInfo.saveToXMLFile")
 
 -- Hook into player input component for keybind registration
 PlayerInputComponent.registerGlobalPlayerActionEvents = Utils.appendedFunction(
