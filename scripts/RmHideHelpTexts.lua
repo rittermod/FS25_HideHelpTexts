@@ -3,7 +3,6 @@
 
 RmHideHelpTexts = {}
 RmHideHelpTexts.modDirectory = g_currentModDirectory
-RmHideHelpTexts.modName = g_currentModName
 
 -- Known help texts with visibility settings
 -- Structure: { identifier = { displayNamePositive = "text", displayNameNegative = "text", hidden = bool } }
@@ -18,11 +17,10 @@ RmHideHelpTexts.settingsFile = nil
 
 -- Initialize logging
 local Log = RmLogging.getLogger("HideHelpTexts")
--- Log:setLevel("DEBUG")
 
 --- Called when map is loaded
 function RmHideHelpTexts:loadMap(filename)
-    Log:info("Mod loaded successfully (v%s)", g_modManager:getModByName(self.modName).version)
+    Log:info("Mod loaded successfully")
 
     -- Register console commands
     addConsoleCommand("hhtList", "Lists all known help texts with visibility status", "consoleCommandList", self)
